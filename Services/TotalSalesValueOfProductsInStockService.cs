@@ -1,4 +1,4 @@
-﻿using SaleStockAnalyzer.Models;
+using SaleStockAnalyzer.Models;
 using SaleStockAnalyzer.Services.Interfaces;
 using System.ComponentModel.Composition;
 
@@ -11,7 +11,8 @@ namespace SaleStockAnalyzer.Services
         {
             decimal totalSalesValueOfProductsInStock = GetTotalSalesValueOfProductsInStock(products);
 
-            Console.WriteLine($"\nTotal value of products in stock: {totalSalesValueOfProductsInStock}\n");
+            Console.WriteLine(title);
+            Console.WriteLine($"Total value of products in stock: {totalSalesValueOfProductsInStock}\n");
         }
 
         private decimal GetTotalSalesValueOfProductsInStock(ProductsModel products)
