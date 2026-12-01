@@ -11,6 +11,7 @@ namespace SaleStockAnalyzer.Services
         {
             ProductModel bestSellingProduct = GetBestSellingProduct(products);
 
+            Console.WriteLine("\n=========== Best-selling product ===========\n");
             Console.WriteLine(bestSellingProduct);
         }
 
