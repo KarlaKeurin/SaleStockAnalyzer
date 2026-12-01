@@ -1,4 +1,4 @@
-﻿using SaleStockAnalyzer.Models;
+using SaleStockAnalyzer.Models;
 using SaleStockAnalyzer.Services.Interfaces;
 using System.ComponentModel.Composition;
 
