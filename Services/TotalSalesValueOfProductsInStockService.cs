@@ -1,4 +1,4 @@
-﻿using SaleStockAnalyzer.Models;
+using SaleStockAnalyzer.Models;
 using SaleStockAnalyzer.Services.Interfaces;
 using System.ComponentModel.Composition;
 
@@ -9,20 +9,19 @@ namespace SaleStockAnalyzer.Services
     {
         public void ShowTotalSalesValueOfProductsInStock(ProductsModel products)
         {
-            double totalSalesValueOfProductsInStock = GetTotalSalesValueOfProductsInStock(products);
-            string title = "\n=========== Total value of products in stock ===========\n";
+            decimal totalSalesValueOfProductsInStock = GetTotalSalesValueOfProductsInStock(products);
 
-            Console.WriteLine(title);
-            Console.WriteLine($"Total value of products in stock: {totalSalesValueOfProductsInStock}\n");
+            Console.WriteLine("\n=========== Total value of products in stock ===========\n");
+            Console.WriteLine($"\nTotal value of products in stock: {totalSalesValueOfProductsInStock}\n");
         }
 
-        private double GetTotalSalesValueOfProductsInStock(ProductsModel products)
+        private decimal GetTotalSalesValueOfProductsInStock(ProductsModel products)
         {
-            double totalSalesValue = 0;
+            decimal totalSalesValue = 0;
 
             foreach (ProductModel productModel in products.Products)
             {
-                double price = productModel.Details!.Price;
+                decimal price = productModel.Details!.Price;
                 int stockQuantity = productModel.SalesInformation!.InStockQuantity;
 
                 totalSalesValue += price * stockQuantity;
