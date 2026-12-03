@@ -19,6 +19,9 @@ namespace SaleStockAnalyzer.Controller
         [Import]
         public IMostProfitableProductService MostProfitableProductService { get; set; }
 
+        [Import]
+        public IProductsNotSoldService ProductsNotSoldService { get; set; }
+
         public void ReportGeneration(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
@@ -40,6 +43,9 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.ProductsThatHaveNotBeenSold:
+                    ProductsNotSoldService.ShowProductsNotSoldService(products);
+                    break;
+
                 case MenuOptionsEnum.OutOfStockProducts:
                 case MenuOptionsEnum.ExecuteAllOptions:
                     Console.WriteLine("\nReport Not Implemented Yet");
