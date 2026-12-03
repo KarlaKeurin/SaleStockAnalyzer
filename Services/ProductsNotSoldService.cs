@@ -7,7 +7,7 @@ namespace SaleStockAnalyzer.Services
     [Export(typeof(IProductsNotSoldService))]
     public class ProductsNotSoldService : IProductsNotSoldService
     {
-        public void ShowProductsNotSoldService(ProductsModel products)
+        public void ShowProductsNotSold(ProductsModel products)
         {
             ProductsModel productsNotSold = GetProductsNotSold(products);
 
