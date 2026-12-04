@@ -9,16 +9,13 @@ namespace SaleStockAnalyzer.Services
     {
         public void ShowOutOfStockProducts(ProductsModel products)
         {
-            ProductsModel productsNotSold = GetOutOfStockProducts(products);
+            ProductsModel outOfStockProducts = GetOutOfStockProducts(products);
 
             Console.WriteLine("\n=========== Out-of-stock products ===========\n");
 
-            if (productsNotSold.Products.Count == 0)
-            {
-                Console.WriteLine("No products are out-of-stock.");
-            }
+            ValidateProductList(outOfStockProducts);
 
-            foreach (var product in productsNotSold.Products)
+            foreach (var product in outOfStockProducts.Products)
             {
                 Console.WriteLine(product + "\n");
             }
@@ -39,6 +36,16 @@ namespace SaleStockAnalyzer.Services
             }
 
             return productsList;
+        }
+
+        private void ValidateProductList(ProductsModel products)
+        {
+            ProductsModel outOfStockProducts = GetOutOfStockProducts(products);
+
+            if (outOfStockProducts.Products.Count == 0)
+            {
+                Console.WriteLine("No products are out-of-stock.");
+            }
         }
     }
 }
