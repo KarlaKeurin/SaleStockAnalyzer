@@ -7,16 +7,13 @@ namespace SaleStockAnalyzer.Services
     [Export(typeof(IProductsNotSoldService))]
     public class ProductsNotSoldService : IProductsNotSoldService
     {
-        public void ShowProductsNotSoldService(ProductsModel products)
+        public void ShowProductsNotSold(ProductsModel products)
         {
             ProductsModel productsNotSold = GetProductsNotSold(products);
 
             Console.WriteLine("\n=========== Products that have not been sold ===========\n");
 
-            if (productsNotSold.Products.Count == 0)
-            {
-                Console.WriteLine("Every product has sales.");
-            }
+            ValidateProductList(productsNotSold);
 
             foreach (var product in productsNotSold.Products)
             {
@@ -38,7 +35,22 @@ namespace SaleStockAnalyzer.Services
                 }
             }
 
+            foreach (var product in productsList.Products)
+            {
+                Console.WriteLine(product + "\n");
+            }
+
             return productsList;
+        }
+
+        private void ValidateProductList(ProductsModel products)
+        {
+            ProductsModel productsNotSold = GetProductsNotSold(products);
+
+            if (productsNotSold.Products.Count == 0)
+            {
+                Console.WriteLine("Every product has sales.");
+            }
         }
     }
 }

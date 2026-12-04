@@ -4,6 +4,6 @@ namespace SaleStockAnalyzer.Services.Interfaces
 {
     public interface IQuantityOfProductsInStockService
     {
-        void ShowQuantityOfProductsInStockService(ProductsModel products);
+        void ShowQuantityOfProductsInStock(ProductsModel products);
     }
 }

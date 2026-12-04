@@ -7,7 +7,7 @@ namespace SaleStockAnalyzer.Services
     [Export(typeof(IQuantityOfProductsInStockService))]
     public class QuantityOfProductsInStockService : IQuantityOfProductsInStockService
     {
-        public void ShowQuantityOfProductsInStockService(ProductsModel products)
+        public void ShowQuantityOfProductsInStock(ProductsModel products)
         {
             int quantityOfProductsInStock = GetQuantityOfProductsInStock(products);
 

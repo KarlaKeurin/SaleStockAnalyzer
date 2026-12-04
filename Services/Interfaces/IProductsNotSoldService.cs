@@ -9,6 +9,6 @@ namespace SaleStockAnalyzer.Services.Interfaces
 {
     public interface IProductsNotSoldService
     {
-        void ShowProductsNotSoldService(ProductsModel products);
+        void ShowProductsNotSold(ProductsModel products);
     }
 }

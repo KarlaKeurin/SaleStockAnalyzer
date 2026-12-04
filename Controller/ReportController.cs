@@ -8,10 +8,10 @@ namespace SaleStockAnalyzer.Controller
     public class ReportController
     {
         [Import]
-        public IBestSellingProductService BestSellingProduct { get; set; }
+        public IBestSellingProductService BestSellingProductService { get; set; }
 
         [Import]
-        public IQuantityOfProductsInStockService QuantityOfProductsInStock { get; set; }
+        public IQuantityOfProductsInStockService QuantityOfProductsInStockService { get; set; }
 
         [Import]
         public ITotalSalesValueOfProductsInStockService TotalSalesValueOfProductsInStockService { get; set; }
@@ -22,12 +22,15 @@ namespace SaleStockAnalyzer.Controller
         [Import]
         public IProductsNotSoldService ProductsNotSoldService { get; set; }
 
+        [Import]
+        public IOutOfStockProductsService OutOfStockProductsService { get; set; }
+
         public void ReportGeneration(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
             {
                 case MenuOptionsEnum.QuantityOfProductsInStock:
-                    QuantityOfProductsInStock.ShowQuantityOfProductsInStockService(products);
+                    QuantityOfProductsInStockService.ShowQuantityOfProductsInStock(products);
                     break;
 
                 case MenuOptionsEnum.TotalSalesValueOfProductsInStock:
@@ -35,7 +38,7 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.BestSellingProduct:
-                    BestSellingProduct.ShowBestSellingProduct(products);
+                    BestSellingProductService.ShowBestSellingProduct(products);
                     break;
 
                 case MenuOptionsEnum.MostProfitableProduct:
@@ -43,10 +46,13 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.ProductsThatHaveNotBeenSold:
-                    ProductsNotSoldService.ShowProductsNotSoldService(products);
+                    ProductsNotSoldService.ShowProductsNotSold(products);
                     break;
 
                 case MenuOptionsEnum.OutOfStockProducts:
+                    OutOfStockProductsService.ShowOutOfStockProducts(products);
+                    break;
+
                 case MenuOptionsEnum.ExecuteAllOptions:
                     Console.WriteLine("\nReport Not Implemented Yet");
                     break;
