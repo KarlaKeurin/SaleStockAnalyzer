@@ -54,7 +54,12 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.ExecuteAllOptions:
-                    Console.WriteLine("\nReport Not Implemented Yet");
+                    QuantityOfProductsInStockService.ShowQuantityOfProductsInStock(products);
+                    TotalSalesValueOfProductsInStockService.ShowTotalSalesValueOfProductsInStock(products);
+                    BestSellingProductService.ShowBestSellingProduct(products);
+                    MostProfitableProductService.ShowMostProfitableProduct(products);
+                    ProductsNotSoldService.ShowProductsNotSold(products);
+                    OutOfStockProductsService.ShowOutOfStockProducts(products);
                     break;
 
                 default:
