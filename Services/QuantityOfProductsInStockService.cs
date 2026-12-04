@@ -12,7 +12,7 @@ namespace SaleStockAnalyzer.Services
             int quantityOfProductsInStock = GetQuantityOfProductsInStock(products);
 
             Console.WriteLine("\n=========== Quantity of products in stock ===========\n");
-            Console.WriteLine($"\nQuantity of products in stock: {quantityOfProductsInStock}\n");
+            Console.WriteLine($"Quantity of products in stock: {quantityOfProductsInStock}\n");
         }
 
         private int GetQuantityOfProductsInStock(ProductsModel products)
