@@ -12,7 +12,7 @@ namespace SaleStockAnalyzer.Services
             ProductModel mostProfitableProduct = GetMostProfitableProduct(products);
 
             Console.WriteLine("\n=========== Most profitable product ===========\n");
-            Console.WriteLine(mostProfitableProduct);
+            Console.WriteLine(mostProfitableProduct + "\n");
         }
 
         private ProductModel GetMostProfitableProduct(ProductsModel products)
@@ -26,7 +26,7 @@ namespace SaleStockAnalyzer.Services
                 decimal price = product.Details!.Price;
                 decimal profitability = soldQuantity * price;
 
-                if (profitability > highestProfitability)
+                if (mostProfitableProduct == null || profitability > highestProfitability)
                 {
                     highestProfitability = profitability;
                     mostProfitableProduct = product;

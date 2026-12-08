@@ -35,11 +35,6 @@ namespace SaleStockAnalyzer.Services
                 }
             }
 
-            foreach (var product in productsList.Products)
-            {
-                Console.WriteLine(product + "\n");
-            }
-
             return productsList;
         }
 

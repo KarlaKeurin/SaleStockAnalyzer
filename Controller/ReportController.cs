@@ -25,6 +25,9 @@ namespace SaleStockAnalyzer.Controller
         [Import]
         public IOutOfStockProductsService OutOfStockProductsService { get; set; }
 
+        [Import]
+        public IExecuteAllOptionsService ExecuteAllOptionsService { get; set; }
+
         public void ReportGeneration(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
@@ -54,7 +57,7 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.ExecuteAllOptions:
-                    Console.WriteLine("\nReport Not Implemented Yet");
+                    ExecuteAllOptionsService.ShowAllOptions(products);
                     break;
 
                 default:

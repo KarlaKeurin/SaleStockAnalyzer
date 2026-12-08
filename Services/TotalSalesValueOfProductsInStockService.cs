@@ -12,7 +12,7 @@ namespace SaleStockAnalyzer.Services
             decimal totalSalesValueOfProductsInStock = GetTotalSalesValueOfProductsInStock(products);
 
             Console.WriteLine("\n=========== Total value of products in stock ===========\n");
-            Console.WriteLine($"\nTotal value of products in stock: {totalSalesValueOfProductsInStock}\n");
+            Console.WriteLine($"Total value of products in stock: {totalSalesValueOfProductsInStock}\n");
         }
 
         private decimal GetTotalSalesValueOfProductsInStock(ProductsModel products)
