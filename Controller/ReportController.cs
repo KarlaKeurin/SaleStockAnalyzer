@@ -25,6 +25,9 @@ namespace SaleStockAnalyzer.Controller
         [Import]
         public IOutOfStockProductsService OutOfStockProductsService { get; set; }
 
+        [Import]
+        public IExecuteAllOptionsService ExecuteAllOptionsService { get; set; }
+
         public void ReportGeneration(ProductsModel products, int option)
         {
             switch ((MenuOptionsEnum)option)
@@ -54,12 +57,7 @@ namespace SaleStockAnalyzer.Controller
                     break;
 
                 case MenuOptionsEnum.ExecuteAllOptions:
-                    QuantityOfProductsInStockService.ShowQuantityOfProductsInStock(products);
-                    TotalSalesValueOfProductsInStockService.ShowTotalSalesValueOfProductsInStock(products);
-                    BestSellingProductService.ShowBestSellingProduct(products);
-                    MostProfitableProductService.ShowMostProfitableProduct(products);
-                    ProductsNotSoldService.ShowProductsNotSold(products);
-                    OutOfStockProductsService.ShowOutOfStockProducts(products);
+                    ExecuteAllOptionsService.ShowAllOptions(products);
                     break;
 
                 default:
